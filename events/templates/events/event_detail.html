@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block page_title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="p-6">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-sm font-semibold text-indigo-600 uppercase">{{ object.date|date:"F j, Y" }}</p>
+                <p class="text-sm text-gray-500">{{ object.date|date:"P" }}</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                {{ object.location }}
+            </span>
+        </div>
+        <p class="mt-4 text-gray-600 text-lg">{{ object.description|linebreaks }}</p>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-4">
+        {% if user.is_authenticated %}
+            <h3 class="text-lg font-medium text-gray-900 mb-3">Actions</h3>
+            
+          
+            <form action="{% url 'event-registration-form' object.pk %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-150 ease-in-out">
+                    Register for this Event
+                </button>
+            </form>
+        {% else %}
+            <p class="text-center text-gray-700">
+                <a href="{% url 'login' %}?next={{ request.path }}" class="font-semibold text-indigo-600 hover:text-indigo-500">Login to register for this event.</a>
+            </p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="mt-8">
+    <a href="{% url 'event-list-template' %}" class="text-indigo-600 hover:text-indigo-800 font-medium transition duration-150 ease-in-out">
+        &larr; Back to all events
+    </a>
+</div>
+{% endblock %}

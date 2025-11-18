@@ -1,0 +1,17 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Database
+db.sqlite3
+
+# Collected Static and Media Files
+staticfiles/
+media/
+
+# Compiled Python Files
+__pycache__/
+*.pyc
+
+# Security (If you move SECRET_KEY here)
+.env

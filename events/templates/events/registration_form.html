@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-lg shadow-md">
+    <h1 class="text-3xl font-bold mb-2">Register for: <span class="text-indigo-600">{{ event.title }}</span></h1>
+    <p class="text-gray-600 mb-6">Please fill out the form below to complete your registration.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+
+        <button type="submit" class="w-full mt-6 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded focus:outline-none focus:shadow-outline">
+            Submit Registration
+        </button>
+    </form>
+</div>
+{% endblock %}
